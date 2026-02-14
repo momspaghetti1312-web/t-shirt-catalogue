@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>THE T-SHIRT SHOP — Design Catalogue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================  VARIABLES  */
+:root {
+  --bg-page:      #0e1225;
+  --navy:         #232c55;
+  --navy-surface: #2a3464;
+  --navy-border:  rgba(255,255,255,0.12);
+  --accent:       #ffffff;
+  --accent-inv:   #232c55;
+  --danger:       #e05050;
+  --text-dim:     rgba(255,255,255,0.62);
+  --text-muted:   rgba(255,255,255,0.28);
+  --font-family:  'Syne', sans-serif;
+  --tr:           0.18s ease;
+  --shadow:       0 8px 32px rgba(0,0,0,0.6);
+  --hero-title-size:    64px;
+  --hero-desc-size:     17px;
+  --section-title-size: 38px;
+  --card-name-size:     20px;
+}
+/* ============================================================  RESET  */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-family);background:var(--bg-page);color:#fff;min-height:100vh;line-height:1.6;overflow-x:hidden;}
+h1,h2,h3,h4{font-weight:700;line-height:1.05;letter-spacing:-0.01em;}
+p{font-weight:400;color:var(--text-dim);}
+a{color:inherit;text-decoration:none;}
+button{font-family:var(--font-family);cursor:pointer;}
+img{display:block;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg-page);}
+::-webkit-scrollbar-thumb{background:var(--navy-border);}
+::-webkit-scrollbar-thumb:hover{background:var(--accent);}
+/* ============================================================  TOPBAR  */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:58px;background:var(--navy);border-bottom:1px solid var(--navy-border);}
+.topbar-logo{font-size:15px;font-weight:700;color:#fff;cursor:pointer;display:flex;align-items:center;gap:10px;letter-spacing:0.06em;text-transform:uppercase;max-width:300px;overflow:hidden;}
+.logo-mark{width:36px;height:36px;flex-shrink:0;background:var(--accent);color:var(--accent-inv);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;}
+.logo-mark img{width:100%;height:100%;object-fit:contain;}
+.logo-img-full{max-height:38px;max-width:180px;width:auto;object-fit:contain;}
+.topbar-actions{display:flex;align-items:center;gap:10px;}
+/* ============================================================  BUTTONS  */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 22px;font-family:var(--font-family);font-size:13px;font-weight:700;border:none;outline:none;cursor:pointer;transition:all var(--tr);white-space:nowrap;line-height:1;border-radius:0;}
+.btn-primary{background:var(--accent);color:var(--accent-inv);}
+.btn-primary:hover{opacity:0.85;}
+.btn-ghost{background:transparent;color:#fff;border:1px solid var(--navy-border);}
+.btn-ghost:hover{border-color:var(--accent);}
+.btn-danger{background:transparent;color:var(--danger);border:1px solid rgba(224,80,80,0.25);}
+.btn-danger:hover{background:rgba(224,80,80,0.1);}
+.btn-sm{padding:6px 14px;font-size:12px;}
+.btn-xs{padding:4px 10px;font-size:11px;}
+.btn-block{width:100%;justify-content:center;}
+/* ============================================================  LAYOUT  */
+.main-wrap{padding-top:58px;min-height:100vh;}
+.view{display:none;}
+.view.active{display:block;animation:vIn 0.25s ease;}
+@keyframes vIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+/* ============================================================  HERO  */
+.hero{position:relative;overflow:hidden;min-height:calc(100vh - 58px);display:flex;flex-direction:column;justify-content:center;padding:80px 64px 72px;background:var(--bg-page);}
+.hero.align-center{align-items:center;text-align:center;}
+.hero.align-center .hero-eyebrow::before{display:none;}
+.hero.align-center .hero-desc{margin-left:auto;margin-right:auto;}
+.hero.align-center .hero-cta{justify-content:center;}
+.hero.align-center .hero-eyebrow{justify-content:center;}
+.hero-bg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;}
+.hero-overlay{position:absolute;inset:0;z-index:1;background:rgba(14,18,37,0.80);display:none;}
+.hero-bg.has-img+.hero-overlay{display:block;}
+.hero-content{position:relative;z-index:2;max-width:900px;}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-dim);margin-bottom:24px;display:flex;align-items:center;gap:12px;}
+.hero-eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--text-dim);flex-shrink:0;}
+.hero-title{font-weight:700;color:#fff;margin-bottom:24px;line-height:1.0;letter-spacing:-0.02em;font-size:var(--hero-title-size);}
+.hero-desc{color:var(--text-dim);max-width:520px;line-height:1.75;font-size:var(--hero-desc-size);margin-bottom:36px;}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
+/* ============================================================  STATS STRIP (bottom)  */
+.stats-strip{background:var(--navy);border-top:1px solid var(--navy-border);padding:36px 64px;display:flex;align-items:center;gap:64px;flex-wrap:wrap;}
+.stat-val{font-size:38px;font-weight:700;color:#fff;line-height:1;}
+.stat-lbl{font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-muted);margin-top:4px;}
+/* ============================================================  FEATURED CAROUSEL  */
+.featured-section{padding:72px 64px 64px;border-top:1px solid var(--navy-border);}
+.featured-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:14px;}
+.feat-sup{font-size:10.5px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px;}
+.feat-title-el{font-weight:700;color:#fff;font-size:var(--section-title-size);}
+.carousel-stage{position:relative;overflow:hidden;background:var(--navy);border:1px solid var(--navy-border);}
+.carousel-track{display:flex;transition:transform 0.45s cubic-bezier(0.77,0,0.175,1);will-change:transform;}
+.carousel-slide{flex-shrink:0;width:100%;position:relative;overflow:hidden;cursor:pointer;}
+.carousel-slide-img{width:100%;height:480px;overflow:hidden;}
+.carousel-slide-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;}
+.carousel-slide:hover .carousel-slide-img img{transform:scale(1.03);}
+.carousel-caption{position:absolute;bottom:0;left:0;right:0;padding:22px 32px;background:rgba(14,18,37,0.76);font-size:17px;font-weight:700;color:#fff;}
+.c-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:10;background:var(--navy);border:1px solid var(--navy-border);color:#fff;font-size:22px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:0;transition:all var(--tr);padding:0;}
+.c-btn:hover{background:var(--accent);color:var(--accent-inv);}
+.c-prev{left:0;}.c-next{right:0;}
+.c-dots{display:flex;justify-content:center;gap:6px;padding:14px 0 0;}
+.c-dot{width:6px;height:6px;background:var(--navy-border);cursor:pointer;transition:all var(--tr);border:none;padding:0;border-radius:0;}
+.c-dot.active{background:var(--accent);width:22px;}
+/* ============================================================  COLLECTIONS  */
+.collections-section{padding:80px 64px 100px;border-top:1px solid var(--navy-border);}
+.section-hdr{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;flex-wrap:wrap;gap:16px;}
+.section-sup{font-size:10.5px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px;}
+.section-title-el{font-weight:700;color:#fff;font-size:var(--section-title-size);}
+.cats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:2px;}
+.cat-card{position:relative;background:var(--navy);overflow:hidden;cursor:pointer;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--navy-border);transition:border-color var(--tr);}
+.cat-card:hover{border-color:var(--accent);}
+.cat-card:hover .cat-arrow{transform:translateX(5px);}
+.cat-thumb{position:absolute;inset:0;background-size:cover;background-position:center;}
+.cat-thumb-ov{position:absolute;inset:0;background:rgba(14,18,37,0.68);}
+.cat-card:not(.has-thumb) .cat-thumb-ov{display:none;}
+.cat-body{position:relative;z-index:2;padding:24px 26px;border-top:1px solid var(--navy-border);}
+.cat-card.has-thumb .cat-body{border-top:none;}
+.cat-card:hover .cat-body{border-top-color:var(--accent);}
+.cat-card.has-thumb:hover .cat-body{border-top:none;}
+.cat-count{font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px;}
+.cat-name{font-weight:700;color:#fff;margin-bottom:12px;font-size:var(--card-name-size);}
+.cat-footer{display:flex;align-items:center;justify-content:space-between;}
+.cat-link{font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);display:inline-flex;align-items:center;gap:8px;}
+.cat-arrow{transition:transform var(--tr);display:inline-block;}
+.empty-state{grid-column:1/-1;text-align:center;padding:80px 24px;border:1px solid var(--navy-border);}
+.empty-icon{font-size:36px;margin-bottom:16px;opacity:0.2;}
+.empty-state h3{font-size:18px;color:var(--text-dim);margin-bottom:8px;}
+/* ============================================================  CATEGORY PAGE  */
+.cat-page{min-height:calc(100vh - 58px);}
+.cat-pg-hero{position:relative;padding:56px 64px 48px;background:var(--bg-page);border-bottom:1px solid var(--navy-border);overflow:hidden;}
+.cat-pg-hero-bg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;}
+.cat-pg-hero-ov{position:absolute;inset:0;z-index:1;background:rgba(14,18,37,0.80);display:none;}
+.cat-pg-hero-content{position:relative;z-index:2;}
+.breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:32px;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);}
+.bc-home{color:var(--accent);cursor:pointer;transition:opacity var(--tr);}
+.bc-home:hover{opacity:0.7;}
+.cat-pg-title{font-size:clamp(28px,4vw,52px);font-weight:700;margin-bottom:8px;}
+.cat-pg-meta{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);}
+.cat-pg-body{padding:52px 64px 88px;}
+.photos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2px;}
+.photo-card{background:var(--navy);overflow:hidden;aspect-ratio:4/3;position:relative;border:1px solid var(--navy-border);transition:border-color var(--tr);cursor:zoom-in;}
+.photo-card:hover{border-color:var(--accent);}
+.photo-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s ease;}
+.photo-card:hover img{transform:scale(1.04);}
+.photo-card-label{position:absolute;bottom:0;left:0;right:0;padding:10px 14px;background:rgba(14,18,37,0.88);font-size:12.5px;font-weight:700;color:#fff;opacity:0;transition:opacity var(--tr);}
+.photo-card:hover .photo-card-label{opacity:1;}
+.sub-badge{position:absolute;top:8px;right:8px;background:rgba(14,18,37,0.82);border:1px solid var(--navy-border);font-size:10px;font-weight:700;color:var(--text-dim);padding:2px 8px;letter-spacing:0.06em;}
+/* ============================================================  ADMIN  */
+.admin-shell{display:flex;min-height:calc(100vh - 58px);}
+.admin-sidebar{width:200px;flex-shrink:0;background:var(--navy);border-right:1px solid var(--navy-border);padding:24px 0;position:sticky;top:58px;height:calc(100vh - 58px);overflow-y:auto;display:flex;flex-direction:column;}
+.sb-label{padding:0 16px 8px;font-size:9.5px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-muted);}
+.sb-item{display:flex;align-items:center;gap:10px;padding:11px 16px;cursor:pointer;font-size:13px;font-weight:700;color:var(--text-dim);border-left:3px solid transparent;transition:all var(--tr);}
+.sb-item:hover{color:#fff;background:rgba(255,255,255,0.04);}
+.sb-item.active{color:#fff;background:rgba(255,255,255,0.07);border-left-color:var(--accent);}
+.sb-ico{font-size:15px;width:18px;text-align:center;flex-shrink:0;}
+.sb-spacer{flex:1;}
+.sb-bottom{border-top:1px solid var(--navy-border);padding-top:8px;margin-top:8px;}
+.admin-body{flex:1;padding:44px 52px;overflow-y:auto;}
+.a-tab{display:none;}
+.a-tab.active{display:block;animation:vIn 0.22s ease;}
+.a-title{font-size:26px;font-weight:700;margin-bottom:6px;}
+.a-desc{color:var(--text-dim);font-size:14px;margin-bottom:36px;}
+/* ============================================================  PANEL  */
+.panel{background:var(--navy);border:1px solid var(--navy-border);padding:26px 28px;margin-bottom:20px;}
+.panel-head{font-size:13.5px;font-weight:700;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--navy-border);display:flex;align-items:center;gap:10px;}
+.panel-danger{border-color:rgba(224,80,80,0.2);}
+.panel-danger .panel-head{color:var(--danger);}
+/* ============================================================  FORMS  */
+.fg{margin-bottom:16px;}
+.fg:last-child{margin-bottom:0;}
+.fl{display:block;font-size:11px;font-weight:700;color:var(--text-dim);margin-bottom:6px;letter-spacing:0.07em;text-transform:uppercase;}
+.fi{width:100%;padding:10px 13px;background:var(--bg-page);border:1px solid var(--navy-border);color:#fff;font-family:var(--font-family);font-size:13.5px;transition:border-color var(--tr);outline:none;border-radius:0;-webkit-appearance:none;}
+.fi:focus{border-color:var(--accent);}
+.fi::placeholder{color:var(--text-muted);}
+.fi[type="color"]{padding:3px 7px;height:42px;cursor:pointer;}
+textarea.fi{min-height:72px;resize:vertical;}
+select.fi{cursor:pointer;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.form-hint{font-size:11px;color:var(--text-muted);margin-top:5px;line-height:1.5;}
+.drop-zone{border:1px dashed var(--navy-border);padding:28px 20px;text-align:center;cursor:pointer;background:var(--bg-page);transition:all var(--tr);}
+.drop-zone:hover,.drop-zone.over{border-color:var(--accent);background:rgba(255,255,255,0.02);}
+.drop-ico{font-size:24px;margin-bottom:8px;opacity:0.3;}
+.drop-txt{font-size:13.5px;font-weight:700;color:var(--text-dim);}
+.drop-sub{font-size:11.5px;color:var(--text-muted);margin-top:4px;}
+.src-tabs{display:flex;border:1px solid var(--navy-border);width:fit-content;margin-bottom:14px;}
+.src-tab{padding:8px 18px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--text-muted);border:none;background:transparent;font-family:var(--font-family);border-radius:0;transition:all var(--tr);}
+.src-tab.active{background:var(--accent);color:var(--accent-inv);}
+.tag-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.tag-lbl{display:flex;align-items:center;gap:7px;padding:7px 14px;cursor:pointer;background:var(--bg-page);border:1px solid var(--navy-border);font-size:12.5px;font-weight:700;color:var(--text-dim);user-select:none;transition:all var(--tr);}
+.tag-lbl:hover{border-color:var(--accent);color:#fff;}
+.tag-lbl.on{border-color:var(--accent);color:var(--accent);background:rgba(255,255,255,0.06);}
+.tag-lbl input{display:none;}
+.tag-pip{width:5px;height:5px;background:var(--text-muted);flex-shrink:0;transition:background var(--tr);}
+.tag-lbl.on .tag-pip{background:var(--accent);}
+.img-pre{display:none;align-items:center;gap:12px;margin-top:10px;padding:10px 13px;background:var(--bg-page);border:1px solid var(--navy-border);}
+.img-pre.show{display:flex;}
+.img-pre img{width:72px;height:52px;object-fit:cover;flex-shrink:0;}
+.img-pre-name{font-size:13px;font-weight:700;color:#fff;}
+.img-pre-sub{font-size:11px;color:var(--text-muted);margin-top:3px;}
+.mini-pre{display:none;margin-top:8px;width:100%;height:80px;object-fit:cover;border:1px solid var(--navy-border);}
+.mini-pre.show{display:block;}
+.clear-img-btn{font-size:11px;font-weight:700;color:var(--danger);background:none;border:none;cursor:pointer;font-family:var(--font-family);padding:4px 0;margin-top:4px;display:none;}
+.clear-img-btn.show{display:inline-block;}
+.range-row{display:flex;align-items:center;gap:14px;}
+.range-val{width:54px;flex-shrink:0;background:var(--bg-page);border:1px solid var(--navy-border);color:#fff;font-family:var(--font-family);font-size:12.5px;font-weight:700;padding:6px 8px;text-align:center;border-radius:0;}
+input[type="range"]{flex:1;-webkit-appearance:none;height:3px;background:var(--navy-border);outline:none;cursor:pointer;accent-color:var(--accent);}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;background:var(--accent);cursor:pointer;border:none;}
+.color-row{display:flex;align-items:center;gap:10px;}
+.color-swatch{width:42px;height:42px;border:1px solid var(--navy-border);overflow:hidden;flex-shrink:0;cursor:pointer;}
+.color-swatch input[type="color"]{width:100%;height:100%;border:none;padding:0;cursor:pointer;}
+/* ============================================================  CATEGORY ADMIN LIST  */
+.cat-a-list{display:flex;flex-direction:column;gap:2px;}
+.cat-a-item{background:var(--bg-page);border:1px solid var(--navy-border);transition:border-color var(--tr);}
+.cat-a-item:hover{border-color:rgba(255,255,255,0.22);}
+.cat-a-row{display:flex;align-items:center;gap:12px;padding:14px 16px;}
+.cat-a-thumb{width:52px;height:38px;flex-shrink:0;background:var(--navy);border:1px solid var(--navy-border);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text-muted);}
+.cat-a-thumb img{width:100%;height:100%;object-fit:cover;}
+.cat-a-name{flex:1;font-size:14px;font-weight:700;color:#fff;min-width:0;}
+.cat-a-pill{font-size:10.5px;font-weight:700;padding:3px 10px;background:var(--navy-surface);color:var(--text-muted);white-space:nowrap;flex-shrink:0;}
+.cat-a-actions{display:flex;gap:6px;flex-shrink:0;}
+.rename-inline{background:transparent;border:none;border-bottom:2px solid var(--accent);color:#fff;font-family:var(--font-family);font-size:14px;font-weight:700;padding:2px 0;outline:none;width:100%;border-radius:0;}
+/* ============================================================  PHOTOS TABLE  */
+.dt{width:100%;border-collapse:collapse;font-size:13px;}
+.dt th{text-align:left;padding:10px 13px;font-size:9.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--navy-border);}
+.dt td{padding:11px 13px;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--text-dim);vertical-align:middle;}
+.dt tr:last-child td{border-bottom:none;}
+.dt tr:hover td{background:rgba(255,255,255,0.02);}
+.dt-thumb{width:48px;height:36px;object-fit:cover;}
+.dt-no-thumb{width:48px;height:36px;background:var(--navy-surface);display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:16px;}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;font-size:10.5px;font-weight:700;}
+.badge-outline{border:1px solid rgba(255,255,255,0.18);color:var(--text-dim);background:transparent;margin-right:4px;}
+/* ============================================================  FEATURED LIST  */
+.feat-list{display:flex;flex-direction:column;gap:2px;}
+.feat-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg-page);border:1px solid var(--navy-border);}
+.feat-thumb{width:64px;height:44px;object-fit:cover;flex-shrink:0;border:1px solid var(--navy-border);}
+.feat-no-thumb{width:64px;height:44px;flex-shrink:0;background:var(--navy-surface);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--text-muted);}
+.feat-name{flex:1;font-size:13.5px;font-weight:700;color:#fff;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.feat-reorder{display:flex;flex-direction:column;gap:3px;flex-shrink:0;}
+.feat-reorder button{background:none;border:1px solid var(--navy-border);color:var(--text-dim);width:24px;height:20px;font-size:10px;display:flex;align-items:center;justify-content:center;padding:0;transition:all var(--tr);}
+.feat-reorder button:hover{border-color:var(--accent);color:#fff;}
+/* ============================================================  SUB-PHOTO GRID  */
+.sub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px;margin-bottom:16px;}
+.sub-item{position:relative;aspect-ratio:1;border:1px solid var(--navy-border);overflow:hidden;}
+.sub-item img{width:100%;height:100%;object-fit:cover;}
+.sub-del{position:absolute;top:4px;right:4px;background:rgba(14,18,37,0.88);border:1px solid var(--danger);color:var(--danger);font-size:11px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;border-radius:0;}
+/* ============================================================  LIGHTBOX  */
+.lightbox{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,0.96);flex-direction:column;align-items:center;justify-content:center;}
+.lightbox.open{display:flex;}
+.lb-main-wrap{position:relative;display:flex;align-items:center;max-width:92vw;width:100%;justify-content:center;}
+.lb-img-wrap{max-width:88vw;max-height:80vh;display:flex;align-items:center;justify-content:center;}
+.lb-img-wrap img{max-width:100%;max-height:80vh;object-fit:contain;}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:var(--navy);border:1px solid var(--navy-border);color:#fff;font-size:20px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:0;transition:all var(--tr);}
+.lb-nav:hover{background:var(--accent);color:var(--accent-inv);}
+.lb-prev{left:0;}.lb-next{right:0;}
+.lb-nav.hidden{visibility:hidden;pointer-events:none;}
+.lb-close{position:absolute;top:16px;right:20px;font-size:22px;color:rgba(255,255,255,0.5);cursor:pointer;background:none;border:none;font-family:var(--font-family);transition:color var(--tr);line-height:1;}
+.lb-close:hover{color:#fff;}
+.lb-counter{position:absolute;top:16px;left:20px;font-size:12px;font-weight:700;color:var(--text-dim);background:rgba(0,0,0,0.6);padding:4px 12px;}
+.lb-strip{display:none;gap:6px;padding:14px 0 0;max-width:88vw;overflow-x:auto;justify-content:center;flex-wrap:wrap;}
+.lb-strip.show{display:flex;}
+.lb-strip-item{width:56px;height:42px;cursor:pointer;overflow:hidden;border:2px solid transparent;flex-shrink:0;transition:all var(--tr);}
+.lb-strip-item img{width:100%;height:100%;object-fit:cover;}
+.lb-strip-item.active{border-color:var(--accent);}
+.lb-cap{font-size:12.5px;font-weight:700;color:rgba(255,255,255,0.45);background:rgba(0,0,0,0.55);padding:5px 16px;white-space:nowrap;max-width:80vw;overflow:hidden;text-overflow:ellipsis;margin-top:10px;}
+/* ============================================================  MODALS  */
+.modal-mask{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.8);align-items:center;justify-content:center;}
+.modal-mask.open{display:flex;}
+.modal-box{background:var(--navy);border:1px solid var(--navy-border);padding:36px;width:90%;max-width:500px;animation:vIn 0.2s ease;max-height:90vh;overflow-y:auto;}
+.modal-box.wide{max-width:620px;}
+.modal-title{font-size:19px;font-weight:700;margin-bottom:24px;}
+.modal-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:24px;}
+.pw-box{background:var(--navy);border:1px solid var(--navy-border);padding:44px;width:90%;max-width:400px;animation:vIn 0.2s ease;text-align:center;}
+.pw-icon{font-size:32px;margin-bottom:20px;opacity:0.6;}
+.pw-title{font-size:20px;font-weight:700;margin-bottom:6px;}
+.pw-sub{font-size:13px;color:var(--text-dim);margin-bottom:28px;}
+.pw-err{color:var(--danger);font-size:12px;font-weight:700;margin-top:10px;min-height:16px;}
+@keyframes shake{0%,100%{transform:translateX(0);}20%,60%{transform:translateX(-6px);}40%,80%{transform:translateX(6px);}}
+/* ============================================================  TOAST  */
+.toast{position:fixed;bottom:20px;right:20px;z-index:9999;background:var(--navy);border-left:3px solid var(--accent);padding:13px 20px;font-size:13px;font-weight:700;color:#fff;box-shadow:var(--shadow);pointer-events:none;transform:translateY(80px);opacity:0;transition:all 0.28s cubic-bezier(0.34,1.5,0.64,1);}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.err{border-left-color:var(--danger);}
+/* ============================================================  RESPONSIVE  */
+@media(max-width:960px){
+  .hero,.collections-section,.featured-section,.cat-pg-hero,.cat-pg-body,.stats-strip{padding-left:28px;padding-right:28px;}
+  .admin-shell{flex-direction:column;}
+  .admin-sidebar{width:100%;height:auto;position:static;flex-direction:row;padding:6px 4px;border-right:none;border-bottom:1px solid var(--navy-border);overflow-x:auto;}
+  .sb-label,.sb-spacer,.sb-bottom{display:none;}
+  .sb-item{border-left:none;border-bottom:3px solid transparent;flex-shrink:0;padding:10px 16px;font-size:12.5px;}
+  .sb-item.active{border-left:none;border-bottom-color:var(--accent);background:transparent;}
+  .admin-body{padding:24px 20px;}
+  .form-row,.form-row-3{grid-template-columns:1fr;}
+  .carousel-slide-img{height:320px;}
+}
+@media(max-width:640px){
+  .topbar{padding:0 18px;}
+  .topbar-logo span{font-size:12px;}
+  .topbar-actions .btn-ghost{display:none;}
+  .cats-grid{grid-template-columns:1fr;gap:2px;}
+  .photos-grid{grid-template-columns:repeat(2,1fr);}
+  .hero{padding:52px 24px 44px;}
+  .carousel-slide-img{height:220px;}
+}
+@media(max-width:420px){.photos-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- ============================================================  TOPBAR  -->
+<nav class="topbar">
+  <div class="topbar-logo" onclick="navigate('home')">
+    <div class="logo-mark" id="logo-mark"><span id="logo-letter">T</span></div>
+    <span id="topbar-name">THE T-SHIRT SHOP</span>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn btn-ghost" onclick="navigate('home')">Design Catalogue</button>
+    <button class="btn btn-primary" onclick="reqDash()">⊞ Dashboard</button>
+  </div>
+</nav>
+
+<!-- ============================================================  MAIN  -->
+<div class="main-wrap">
+
+<!-- ========================  HOME  ======================== -->
+<div id="view-home" class="view">
+  <section class="hero" id="hero-sec">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-overlay" id="hero-overlay"></div>
+    <div class="hero-content" id="hero-content">
+      <div class="hero-eyebrow">Official Design Catalogue</div>
+      <h1 class="hero-title" id="hero-title">THE T-SHIRT SHOP<br>DESIGN CATALOGUE</h1>
+      <p class="hero-desc" id="hero-desc">Browse our complete collection of original T-shirt designs, organised by category for easy selection.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" id="jump-btn" onclick="scrollToCats()">Browse Collections</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Carousel -->
+  <section class="featured-section" id="featured-section" style="display:none">
+    <div class="featured-header">
+      <div>
+        <div class="feat-sup">Featured</div>
+        <h2 class="feat-title-el" id="feat-title-el">Featured Designs</h2>
+      </div>
+    </div>
+    <div class="carousel-stage">
+      <div class="carousel-track" id="c-track"></div>
+      <button class="c-btn c-prev" id="c-prev" onclick="cStep(-1)">&#8249;</button>
+      <button class="c-btn c-next" id="c-next" onclick="cStep(1)">&#8250;</button>
+    </div>
+    <div class="c-dots" id="c-dots"></div>
+  </section>
+
+  <!-- Collections -->
+  <section class="collections-section" id="cats-anchor">
+    <div class="section-hdr">
+      <div>
+        <div class="section-sup">Collections</div>
+        <h2 class="section-title-el" id="section-title-el">Browse by Category</h2>
+      </div>
+    </div>
+    <div class="cats-grid" id="home-grid"></div>
+  </section>
+
+  <!-- Stats (bottom) -->
+  <div class="stats-strip">
+    <div><div class="stat-val" id="stat-cats">0</div><div class="stat-lbl">Collections</div></div>
+    <div><div class="stat-val" id="stat-photos">0</div><div class="stat-lbl">Designs</div></div>
+  </div>
+</div>
+
+<!-- ========================  CATEGORY PAGE  ======================== -->
+<div id="view-category" class="view">
+  <div class="cat-page">
+    <div class="cat-pg-hero" id="cat-pg-hero">
+      <div class="cat-pg-hero-bg" id="cat-pg-hero-bg"></div>
+      <div class="cat-pg-hero-ov" id="cat-pg-hero-ov"></div>
+      <div class="cat-pg-hero-content">
+        <div class="breadcrumb">
+          <span class="bc-home" onclick="navigate('home')">&#8592; Home</span>
+          <span style="color:var(--navy-border)">/</span>
+          <span id="cat-bc" style="color:var(--text-dim)"></span>
+        </div>
+        <h1 class="cat-pg-title" id="cat-pg-title"></h1>
+        <div class="cat-pg-meta" id="cat-pg-meta"></div>
+      </div>
+    </div>
+    <div class="cat-pg-body">
+      <div class="photos-grid" id="cat-photos-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================  ADMIN  ======================== -->
+<div id="view-admin" class="view">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="sb-label">Dashboard</div>
+      <div class="sb-item active" data-tab="categories" onclick="switchTab('categories')"><span class="sb-ico">&#8862;</span> Categories</div>
+      <div class="sb-item" data-tab="photos"   onclick="switchTab('photos')">  <span class="sb-ico">&#9647;</span> Photos</div>
+      <div class="sb-item" data-tab="featured" onclick="switchTab('featured')"><span class="sb-ico">&#9733;</span> Featured</div>
+      <div class="sb-item" data-tab="settings" onclick="switchTab('settings')"><span class="sb-ico">&#9678;</span> Settings</div>
+      <div class="sb-spacer"></div>
+      <div class="sb-bottom">
+        <div class="sb-item" onclick="lockDash()"><span class="sb-ico">&#8854;</span> Lock</div>
+        <div class="sb-item" onclick="navigate('home')"><span class="sb-ico">&#8617;</span> View Site</div>
+      </div>
+    </aside>
+
+    <div class="admin-body">
+
+      <!-- CATEGORIES -->
+      <div id="tab-categories" class="a-tab active">
+        <div class="a-title">Category Management</div>
+        <div class="a-desc">Create, rename and delete collections. Use the Images button to set a thumbnail and background per category.</div>
+        <div class="panel">
+          <div class="panel-head">Create New Category</div>
+          <div class="form-row" style="align-items:flex-end">
+            <div class="fg" style="margin-bottom:0">
+              <label class="fl">Category Name</label>
+              <input type="text" id="new-cat-input" class="fi" placeholder="e.g., Vintage Prints" onkeydown="if(event.key==='Enter')createCat()" />
+            </div>
+            <button class="btn btn-primary btn-block" onclick="createCat()">Create Category</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">Existing Categories <span class="badge badge-outline" id="cat-count-badge">0</span></div>
+          <div class="cat-a-list" id="cat-admin-list"></div>
+        </div>
+      </div>
+
+      <!-- PHOTOS -->
+      <div id="tab-photos" class="a-tab">
+        <div class="a-title">Photo Management</div>
+        <div class="a-desc">Add designs. You can select multiple files at once. Each design can have sub-photos for multiple views.</div>
+        <div class="panel">
+          <div class="panel-head">Add New Design(s)</div>
+          <div class="src-tabs">
+            <button class="src-tab active" onclick="switchSrc('url',this)">Image URL</button>
+            <button class="src-tab" onclick="switchSrc('file',this)">File Upload</button>
+          </div>
+          <div id="src-url-wrap">
+            <div class="fg">
+              <label class="fl">Image URL</label>
+              <input type="url" id="ph-url" class="fi" placeholder="https://example.com/design.jpg" oninput="urlPreview()" />
+            </div>
+          </div>
+          <div id="src-file-wrap" style="display:none">
+            <div class="fg">
+              <label class="fl">Upload Image(s)</label>
+              <div class="drop-zone" id="ph-drop"
+                onclick="document.getElementById('ph-file-inp').click()"
+                ondragover="doDragOver(event,'ph-drop')"
+                ondragleave="doDragLeave('ph-drop')"
+                ondrop="doDropMulti(event)">
+                <div class="drop-ico">&#11014;</div>
+                <div class="drop-txt">Click to select or drag & drop</div>
+                <div class="drop-sub">PNG, JPG, WebP — max 5 MB each — multiple files allowed</div>
+              </div>
+              <input type="file" id="ph-file-inp" accept="image/*" multiple style="display:none" onchange="filesSelected(event)" />
+            </div>
+          </div>
+          <div class="img-pre" id="ph-pre"><img id="ph-pre-img" src="" alt="" /><div><div class="img-pre-name">Preview</div><div class="img-pre-sub" id="ph-pre-sub">—</div></div></div>
+          <div id="ph-batch-info" style="display:none;margin-top:10px;padding:10px 13px;background:var(--bg-page);border:1px solid var(--navy-border)">
+            <div id="ph-batch-txt" style="font-size:13px;font-weight:700;color:#fff"></div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:3px">File names will be used as titles. Enter a prefix below to override.</div>
+          </div>
+          <div class="fg" style="margin-top:16px">
+            <label class="fl">Title <span style="font-weight:400;text-transform:none;font-size:10px;color:var(--text-muted)">(URL: full title / File: optional prefix)</span></label>
+            <input type="text" id="ph-title" class="fi" placeholder="e.g., Classic Skull Print" />
+          </div>
+          <div class="fg">
+            <label class="fl">Assign to Categories</label>
+            <div class="tag-grid" id="ph-cat-tags"><span style="color:var(--text-muted);font-size:13px">No categories yet.</span></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-primary" id="add-ph-btn" onclick="addPhoto()">Add Design</button>
+            <button class="btn btn-ghost" id="add-batch-btn" onclick="addBatch()" style="display:none">Add All Files</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">All Designs <span class="badge badge-outline" id="photo-count-badge">0</span></div>
+          <div style="overflow-x:auto">
+            <table class="dt">
+              <thead><tr><th>Preview</th><th>Title</th><th>Sub-photos</th><th>Categories</th><th>Action</th></tr></thead>
+              <tbody id="photos-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURED -->
+      <div id="tab-featured" class="a-tab">
+        <div class="a-title">Featured Carousel</div>
+        <div class="a-desc">Manage the promotional carousel shown above the category grid on the homepage.</div>
+        <div class="panel">
+          <div class="panel-head">Add Featured Photo</div>
+          <div class="src-tabs">
+            <button class="src-tab active" onclick="switchSrc('url',this,'feat')">Image URL</button>
+            <button class="src-tab" onclick="switchSrc('file',this,'feat')">File Upload</button>
+          </div>
+          <div id="feat-url-wrap">
+            <div class="fg"><label class="fl">Image URL</label><input type="url" id="feat-url" class="fi" placeholder="https://example.com/promo.jpg" oninput="featUrlPrev()" /></div>
+          </div>
+          <div id="feat-file-wrap" style="display:none">
+            <div class="fg"><label class="fl">Upload Image</label>
+              <div class="drop-zone" id="feat-drop" onclick="document.getElementById('feat-file-inp').click()"
+                ondragover="doDragOver(event,'feat-drop')" ondragleave="doDragLeave('feat-drop')"
+                ondrop="doDrop(event,'feat-file-inp','feat')">
+                <div class="drop-ico">&#11014;</div><div class="drop-txt">Drop promo image here</div>
+              </div>
+              <input type="file" id="feat-file-inp" accept="image/*" style="display:none" onchange="fileSelected(event,'feat')" />
+            </div>
+          </div>
+          <div class="img-pre" id="feat-pre"><img id="feat-pre-img" src="" alt="" /><div><div class="img-pre-name">Preview</div><div class="img-pre-sub" id="feat-pre-sub">—</div></div></div>
+          <div class="fg" style="margin-top:16px"><label class="fl">Caption / Label (optional)</label><input type="text" id="feat-caption" class="fi" placeholder="e.g., Christmas Collection 2025" /></div>
+          <button class="btn btn-primary" onclick="addFeatured()">Add to Carousel</button>
+        </div>
+        <div class="panel">
+          <div class="panel-head">Current Featured Photos <span class="badge badge-outline" id="feat-count-badge">0</span></div>
+          <div class="feat-list" id="feat-list"></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="tab-settings" class="a-tab">
+        <div class="a-title">Global Settings</div>
+        <div class="a-desc">Configure logo, colors, backgrounds, typography and security.</div>
+
+        <!-- Logo -->
+        <div class="panel">
+          <div class="panel-head">Shop Logo</div>
+          <div class="src-tabs"><button class="src-tab active" onclick="switchSrc('url',this,'logo')">Image URL</button><button class="src-tab" onclick="switchSrc('file',this,'logo')">File Upload</button></div>
+          <div id="logo-url-wrap"><div class="fg"><label class="fl">Logo URL</label><input type="url" id="s-logo-url" class="fi" placeholder="https://example.com/logo.png" oninput="logoUrlPrev()" /></div></div>
+          <div id="logo-file-wrap" style="display:none">
+            <div class="fg"><label class="fl">Upload Logo</label>
+              <div class="drop-zone" id="logo-drop" onclick="document.getElementById('logo-file-inp').click()"
+                ondragover="doDragOver(event,'logo-drop')" ondragleave="doDragLeave('logo-drop')"
+                ondrop="doDrop(event,'logo-file-inp','logo')">
+                <div class="drop-ico">&#11014;</div><div class="drop-txt">Drop your logo here</div><div class="drop-sub">Transparent PNG recommended</div>
+              </div>
+              <input type="file" id="logo-file-inp" accept="image/*" style="display:none" onchange="fileSelected(event,'logo')" />
+            </div>
+          </div>
+          <img id="logo-pre" class="mini-pre" src="" alt="" />
+          <button class="clear-img-btn" id="logo-clear" onclick="clearLogo()">&#10005; Remove Logo</button>
+        </div>
+
+        <!-- Hero Background -->
+        <div class="panel">
+          <div class="panel-head">Hero Background Image</div>
+          <div class="src-tabs"><button class="src-tab active" onclick="switchSrc('url',this,'hero-bg')">Image URL</button><button class="src-tab" onclick="switchSrc('file',this,'hero-bg')">File Upload</button></div>
+          <div id="hero-bg-url-wrap"><div class="fg"><label class="fl">Image URL</label><input type="url" id="s-hero-bg-url" class="fi" placeholder="https://example.com/bg.jpg" oninput="heroBgUrlPrev()" /></div></div>
+          <div id="hero-bg-file-wrap" style="display:none">
+            <div class="fg"><label class="fl">Upload Image</label>
+              <div class="drop-zone" id="hero-bg-drop" onclick="document.getElementById('hero-bg-file-inp').click()"
+                ondragover="doDragOver(event,'hero-bg-drop')" ondragleave="doDragLeave('hero-bg-drop')"
+                ondrop="doDrop(event,'hero-bg-file-inp','hero-bg')">
+                <div class="drop-ico">&#11014;</div><div class="drop-txt">Drop hero background here</div><div class="drop-sub">Recommended: 1920&#215;1080 or wider</div>
+              </div>
+              <input type="file" id="hero-bg-file-inp" accept="image/*" style="display:none" onchange="fileSelected(event,'hero-bg')" />
+            </div>
+          </div>
+          <img id="hero-bg-pre" class="mini-pre" src="" alt="" />
+          <button class="clear-img-btn" id="hero-bg-clear" onclick="clearHeroBg()">&#10005; Remove Background</button>
+        </div>
+
+        <!-- Colors -->
+        <div class="panel">
+          <div class="panel-head">Colors</div>
+          <div class="form-row">
+            <div class="fg"><label class="fl">Accent Color</label><div class="color-row"><div class="color-swatch"><input type="color" id="s-accent" value="#ffffff" oninput="liveAccent()" /></div><input type="text" id="s-accent-txt" class="fi" value="#ffffff" oninput="syncColorTxt('s-accent',this.value)" /></div></div>
+            <div class="fg"><label class="fl">Page Background</label><div class="color-row"><div class="color-swatch"><input type="color" id="s-bg" value="#0e1225" oninput="liveBg()" /></div><input type="text" id="s-bg-txt" class="fi" value="#0e1225" oninput="syncColorTxt('s-bg',this.value)" /></div></div>
+          </div>
+        </div>
+
+        <!-- Typography -->
+        <div class="panel">
+          <div class="panel-head">Typography</div>
+          <div class="fg"><label class="fl">Font Style</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" id="fbtn-sans" onclick="setFont('sans')">Syne (Default)</button><button class="btn btn-ghost btn-sm" id="fbtn-serif" onclick="setFont('serif')">Serif</button><button class="btn btn-ghost btn-sm" id="fbtn-mono" onclick="setFont('mono')">Monospace</button></div></div>
+          <div class="fg" style="margin-top:18px"><label class="fl">Hero Title Font Size</label><div class="range-row"><input type="range" id="r-hero-title" min="24" max="120" value="64" oninput="syncRange('hero-title')" /><input type="text" class="range-val" id="rv-hero-title" value="64px" readonly /></div></div>
+          <div class="fg"><label class="fl">Hero Description Font Size</label><div class="range-row"><input type="range" id="r-hero-desc" min="12" max="30" value="17" oninput="syncRange('hero-desc')" /><input type="text" class="range-val" id="rv-hero-desc" value="17px" readonly /></div></div>
+          <div class="fg"><label class="fl">Section Title Font Size</label><div class="range-row"><input type="range" id="r-section-title" min="18" max="72" value="38" oninput="syncRange('section-title')" /><input type="text" class="range-val" id="rv-section-title" value="38px" readonly /></div></div>
+          <div class="fg"><label class="fl">Category Card Name Size</label><div class="range-row"><input type="range" id="r-card-name" min="12" max="40" value="20" oninput="syncRange('card-name')" /><input type="text" class="range-val" id="rv-card-name" value="20px" readonly /></div></div>
+        </div>
+
+        <!-- Layout & Content -->
+        <div class="panel">
+          <div class="panel-head">Layout &amp; Content</div>
+          <div class="fg"><label class="fl">Hero Title Alignment</label><div style="display:flex;gap:8px"><button class="btn btn-primary btn-sm" id="align-left-btn" onclick="setAlign('left')">Left</button><button class="btn btn-ghost btn-sm" id="align-center-btn" onclick="setAlign('center')">Center</button></div></div>
+          <div class="fg" style="margin-top:18px"><label class="fl">Jump to Categories Button</label><div style="display:flex;gap:8px"><button class="btn btn-primary btn-sm" id="jbtn-show" onclick="setJumpBtn(true)">Show</button><button class="btn btn-ghost btn-sm" id="jbtn-hide" onclick="setJumpBtn(false)">Hide</button></div></div>
+          <div class="fg"><label class="fl">Jump Button Text</label><input type="text" id="s-jump-txt" class="fi" placeholder="Browse Collections" /></div>
+          <div class="fg" style="margin-top:18px"><label class="fl">Site Name</label><input type="text" id="s-site-name" class="fi" /></div>
+          <div class="fg"><label class="fl">Hero Title</label><textarea id="s-hero-title" class="fi"></textarea></div>
+          <div class="fg"><label class="fl">Hero Description</label><textarea id="s-hero-desc" class="fi"></textarea></div>
+          <div class="fg" style="margin-top:18px"><label class="fl">Featured Section Title</label><input type="text" id="s-feat-title" class="fi" placeholder="Featured Designs" /></div>
+          <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+        </div>
+
+        <!-- Password -->
+        <div class="panel">
+          <div class="panel-head">Dashboard Password</div>
+          <div class="fg"><label class="fl">Current Password</label><input type="password" id="s-cur-pw" class="fi" placeholder="Current password" /></div>
+          <div class="form-row">
+            <div class="fg"><label class="fl">New Password</label><input type="password" id="s-new-pw" class="fi" placeholder="New password" /></div>
+            <div class="fg"><label class="fl">Confirm</label><input type="password" id="s-conf-pw" class="fi" placeholder="Repeat" /></div>
+          </div>
+          <button class="btn btn-ghost" onclick="changePw()">Update Password</button>
+        </div>
+
+        <!-- Danger -->
+        <div class="panel panel-danger">
+          <div class="panel-head">Danger Zone</div>
+          <p style="font-size:13px;margin-bottom:18px">Permanently erase all data. Cannot be undone.</p>
+          <button class="btn btn-danger" onclick="nukeAll()">Clear All Data &amp; Reset</button>
+        </div>
+      </div>
+
+    </div><!-- /admin-body -->
+  </div><!-- /admin-shell -->
+</div><!-- /view-admin -->
+</div><!-- /main-wrap -->
+
+<!-- ============================================================  PASSWORD MODAL  -->
+<div class="modal-mask" id="modal-pw">
+  <div class="pw-box">
+    <div class="pw-icon">&#128274;</div>
+    <div class="pw-title">Dashboard Access</div>
+    <div class="pw-sub">Enter the admin password to continue.</div>
+    <input type="password" id="pw-input" class="fi" placeholder="Password" onkeydown="if(event.key==='Enter')submitPw()" style="text-align:center;font-size:18px;letter-spacing:0.15em" />
+    <div class="pw-err" id="pw-err"></div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:22px">
+      <button class="btn btn-ghost" onclick="closeModal('modal-pw')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitPw()">Enter</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================  CATEGORY IMAGES MODAL  -->
+<div class="modal-mask" id="modal-cat-img">
+  <div class="modal-box wide">
+    <div class="modal-title" id="cat-img-title">Category Images</div>
+    <input type="hidden" id="cat-img-id" />
+    <div style="margin-bottom:24px">
+      <div class="fl" style="margin-bottom:10px">Homepage Thumbnail</div>
+      <div class="src-tabs"><button class="src-tab active" onclick="switchCatSrc('thumb','url',this)">URL</button><button class="src-tab" onclick="switchCatSrc('thumb','file',this)">Upload</button></div>
+      <div id="cthumb-url-wrap"><input type="url" id="cat-thumb-url" class="fi" placeholder="https://..." oninput="catImgUrlPrev('thumb','cat-thumb-url','cat-thumb-pre','cat-thumb-clear')" /></div>
+      <div id="cthumb-file-wrap" style="display:none">
+        <div class="drop-zone" id="cat-thumb-dz" onclick="document.getElementById('cat-thumb-file').click()" ondragover="doDragOver(event,'cat-thumb-dz')" ondragleave="doDragLeave('cat-thumb-dz')" ondrop="doDrop(event,'cat-thumb-file','cat-thumb')">
+          <div class="drop-ico">&#11014;</div><div class="drop-txt">Drop thumbnail</div>
+        </div>
+        <input type="file" id="cat-thumb-file" accept="image/*" style="display:none" onchange="fileSelected(event,'cat-thumb')" />
+      </div>
+      <img id="cat-thumb-pre" class="mini-pre" src="" alt="" />
+      <button class="clear-img-btn" id="cat-thumb-clear" onclick="clearCatField('thumbnail','cat-thumb-pre','cat-thumb-clear')">&#10005; Remove</button>
+    </div>
+    <div>
+      <div class="fl" style="margin-bottom:10px">Category Page Background</div>
+      <div class="src-tabs"><button class="src-tab active" onclick="switchCatSrc('catbg','url',this)">URL</button><button class="src-tab" onclick="switchCatSrc('catbg','file',this)">Upload</button></div>
+      <div id="catbg-url-wrap"><input type="url" id="cat-bg-url" class="fi" placeholder="https://..." oninput="catImgUrlPrev('catbg','cat-bg-url','cat-bg-pre','cat-bg-clear')" /></div>
+      <div id="catbg-file-wrap" style="display:none">
+        <div class="drop-zone" id="cat-bg-dz" onclick="document.getElementById('cat-bg-file').click()" ondragover="doDragOver(event,'cat-bg-dz')" ondragleave="doDragLeave('cat-bg-dz')" ondrop="doDrop(event,'cat-bg-file','cat-bg')">
+          <div class="drop-ico">&#11014;</div><div class="drop-txt">Drop background image</div>
+        </div>
+        <input type="file" id="cat-bg-file" accept="image/*" style="display:none" onchange="fileSelected(event,'cat-bg')" />
+      </div>
+      <img id="cat-bg-pre" class="mini-pre" src="" alt="" />
+      <button class="clear-img-btn" id="cat-bg-clear" onclick="clearCatField('bgImage','cat-bg-pre','cat-bg-clear')">&#10005; Remove</button>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-cat-img')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveCatImages()">Save Images</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================  SUB-PHOTOS MODAL  -->
+<div class="modal-mask" id="modal-sub">
+  <div class="modal-box wide">
+    <div class="modal-title" id="sub-modal-title">Manage Sub-photos</div>
+    <input type="hidden" id="sub-photo-id" />
+    <p style="margin-bottom:18px;font-size:13px">Sub-photos are shown in the lightbox when a customer clicks a design — great for showing different angles or colour variants.</p>
+    <div class="sub-grid" id="sub-grid"></div>
+    <div style="font-size:11px;font-weight:700;color:var(--text-dim);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.1em">Add Sub-photo</div>
+    <div class="src-tabs"><button class="src-tab active" onclick="switchSrc('url',this,'sub')">Image URL</button><button class="src-tab" onclick="switchSrc('file',this,'sub')">File Upload</button></div>
+    <div id="sub-url-wrap"><div class="fg"><label class="fl">Image URL</label><input type="url" id="sub-url" class="fi" placeholder="https://..." oninput="subUrlPrev()" /></div></div>
+    <div id="sub-file-wrap" style="display:none">
+      <div class="drop-zone" id="sub-drop" onclick="document.getElementById('sub-file-inp').click()" ondragover="doDragOver(event,'sub-drop')" ondragleave="doDragLeave('sub-drop')" ondrop="doDrop(event,'sub-file-inp','sub')">
+        <div class="drop-ico">&#11014;</div><div class="drop-txt">Drop sub-photo here</div>
+      </div>
+      <input type="file" id="sub-file-inp" accept="image/*" style="display:none" onchange="fileSelected(event,'sub')" />
+    </div>
+    <div class="img-pre" id="sub-pre"><img id="sub-pre-img" src="" alt="" /><div><div class="img-pre-name">Preview</div><div class="img-pre-sub" id="sub-pre-sub">—</div></div></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-sub')">Done</button>
+      <button class="btn btn-primary" onclick="addSubPhoto()">Add Sub-photo</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================  LIGHTBOX  -->
+<div class="lightbox" id="lightbox" onclick="lbBgClick(event)">
+  <button class="lb-close" onclick="closeLb()">&#10005;</button>
+  <div class="lb-counter" id="lb-counter"></div>
+  <div class="lb-main-wrap">
+    <button class="lb-nav lb-prev" id="lb-prev" onclick="lbStep(-1)">&#8249;</button>
+    <div class="lb-img-wrap"><img id="lb-img" src="" alt="" /></div>
+    <button class="lb-nav lb-next" id="lb-next" onclick="lbStep(1)">&#8250;</button>
+  </div>
+  <div class="lb-strip" id="lb-strip"></div>
+  <div class="lb-cap" id="lb-cap"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   STATE
+   ============================================================ */
+const K={cats:'pf_cats',photos:'pf_photos',featured:'pf_featured',settings:'pf_settings'};
+const DEFS={accentColor:'#ffffff',bgColor:'#0e1225',logoSrc:'',heroBgImage:'',font:'sans',siteName:'THE T-SHIRT SHOP',heroTitle:'THE T-SHIRT SHOP\nDESIGN CATALOGUE',heroDesc:'Browse our complete collection of original T-shirt designs, organised by category for easy selection.',heroTitleSize:64,heroDescSize:17,sectionTitleSize:38,cardNameSize:20,heroAlign:'left',jumpBtnVisible:true,jumpBtnText:'Browse Collections',featuredTitle:'Featured Designs',adminPassword:'admin'};
+function ls(k){try{const r=localStorage.getItem(k);return r?JSON.parse(r):null;}catch{return null;}}
+function lss(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{toast('Storage full.','err');}}
+let cats=ls(K.cats)||[];let photos=ls(K.photos)||[];let featured=ls(K.featured)||[];let S={...DEFS,...(ls(K.settings)||{})};
+const pend={};
+
+/* ============================================================  AUTH  */
+function isAuthed(){return sessionStorage.getItem('pf_auth')==='ok';}
+function lockDash(){sessionStorage.removeItem('pf_auth');navigate('home');}
+function reqDash(){if(isAuthed()){navigate('admin');return;}document.getElementById('pw-input').value='';document.getElementById('pw-err').textContent='';openModal('modal-pw');setTimeout(()=>document.getElementById('pw-input').focus(),80);}
+function submitPw(){const v=document.getElementById('pw-input').value;if(v===S.adminPassword){sessionStorage.setItem('pf_auth','ok');closeModal('modal-pw');navigate('admin');}else{const el=document.getElementById('pw-err');el.textContent='Incorrect password.';el.style.animation='none';void el.offsetWidth;el.style.animation='shake 0.35s ease';document.getElementById('pw-input').value='';document.getElementById('pw-input').focus();}}
+function changePw(){const cur=document.getElementById('s-cur-pw').value,nw=document.getElementById('s-new-pw').value,cf=document.getElementById('s-conf-pw').value;if(cur!==S.adminPassword){toast('Current password wrong.','err');return;}if(!nw||nw.length<3){toast('Min 3 chars.','err');return;}if(nw!==cf){toast('Passwords do not match.','err');return;}S.adminPassword=nw;lss(K.settings,S);['s-cur-pw','s-new-pw','s-conf-pw'].forEach(id=>document.getElementById(id).value='');toast('Password updated!');}
+
+/* ============================================================  ROUTER  */
+let activeCatId=null;
+function navigate(view,catId){
+  if(view==='admin'&&!isAuthed()){reqDash();return;}
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  if(view==='home'){document.getElementById('view-home').classList.add('active');renderHomeGrid();updateStats();applyHeroBg();renderCarousel();history.pushState({view},'','#/');}
+  else if(view==='category'&&catId){activeCatId=catId;document.getElementById('view-category').classList.add('active');renderCatPage(catId);history.pushState({view,catId},'','#/cat/'+catId);}
+  else if(view==='admin'){document.getElementById('view-admin').classList.add('active');switchTab('categories');history.pushState({view},'','#/admin');}
+  window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('popstate',resolveRoute);
+function resolveRoute(){const h=location.hash;if(!h||h==='#/')return navigate('home');if(h.startsWith('#/cat/'))return navigate('category',h.replace('#/cat/',''));if(h==='#/admin'){if(isAuthed())navigate('admin');else navigate('home');return;}navigate('home');}
+
+/* ============================================================  THEME  */
+function applyTheme(){
+  const r=document.documentElement;
+  r.style.setProperty('--accent',S.accentColor||'#ffffff');
+  r.style.setProperty('--bg-page',S.bgColor||'#0e1225');
+  r.style.setProperty('--accent-inv',isLight(S.accentColor||'#ffffff')?'#232c55':'#ffffff');
+  const fonts={'sans':"'Syne',sans-serif",'serif':"Georgia,'Times New Roman',serif",'mono':"'Courier New',Courier,monospace"};
+  r.style.setProperty('--font-family',fonts[S.font||'sans']);
+  r.style.setProperty('--hero-title-size',(S.heroTitleSize||64)+'px');
+  r.style.setProperty('--hero-desc-size',(S.heroDescSize||17)+'px');
+  r.style.setProperty('--section-title-size',(S.sectionTitleSize||38)+'px');
+  r.style.setProperty('--card-name-size',(S.cardNameSize||20)+'px');
+  const sn=S.siteName||'THE T-SHIRT SHOP';
+  document.getElementById('topbar-name').textContent=sn;
+  document.title=sn+' — Design Catalogue';
+  applyLogo();
+  const ht=document.getElementById('hero-title');if(ht)ht.innerHTML=esc(S.heroTitle||'').replace(/\n/g,'<br>');
+  const hd=document.getElementById('hero-desc');if(hd)hd.textContent=S.heroDesc||'';
+  const hs=document.getElementById('hero-sec');if(hs)hs.classList.toggle('align-center',S.heroAlign==='center');
+  const jb=document.getElementById('jump-btn');if(jb){jb.textContent=S.jumpBtnText||'Browse Collections';jb.style.display=S.jumpBtnVisible===false?'none':'';}
+  const ft=document.getElementById('feat-title-el');if(ft)ft.textContent=S.featuredTitle||'Featured Designs';
+}
+function applyLogo(){
+  const mark=document.getElementById('logo-mark');const sn=document.getElementById('topbar-name');
+  if(S.logoSrc){mark.innerHTML=`<img src="${esc(S.logoSrc)}" alt="logo" class="logo-img-full" />`;mark.style.background='transparent';mark.style.width='auto';mark.style.height='auto';sn.style.display='none';}
+  else{mark.innerHTML=`<span id="logo-letter">${(S.siteName||'T')[0]}</span>`;mark.style.background='';mark.style.width='';mark.style.height='';sn.style.display='';}
+}
+function applyHeroBg(){const bg=document.getElementById('hero-bg');const ov=document.getElementById('hero-overlay');if(!bg)return;if(S.heroBgImage){bg.style.backgroundImage=`url('${S.heroBgImage}')`;bg.classList.add('has-img');ov.style.display='block';}else{bg.style.backgroundImage='';bg.classList.remove('has-img');ov.style.display='none';}}
+function isLight(hex){const c=hex.replace('#','');const r=parseInt(c.slice(0,2),16),g=parseInt(c.slice(2,4),16),b=parseInt(c.slice(4,6),16);return(0.299*r+0.587*g+0.114*b)/255>0.55;}
+function liveAccent(){S.accentColor=document.getElementById('s-accent').value;document.getElementById('s-accent-txt').value=S.accentColor;applyTheme();}
+function liveBg(){S.bgColor=document.getElementById('s-bg').value;document.getElementById('s-bg-txt').value=S.bgColor;applyTheme();}
+function syncColorTxt(id,val){if(/^#[0-9A-Fa-f]{6}$/.test(val)){document.getElementById(id).value=val;id==='s-accent'?liveAccent():liveBg();}}
+function setFont(f){S.font=f;['sans','serif','mono'].forEach(x=>{const b=document.getElementById('fbtn-'+x);if(b)b.className='btn btn-sm '+(x===f?'btn-primary':'btn-ghost');});applyTheme();}
+function setAlign(a){S.heroAlign=a;document.getElementById('align-left-btn').className='btn btn-sm '+(a==='left'?'btn-primary':'btn-ghost');document.getElementById('align-center-btn').className='btn btn-sm '+(a==='center'?'btn-primary':'btn-ghost');applyTheme();}
+function setJumpBtn(v){S.jumpBtnVisible=v;document.getElementById('jbtn-show').className='btn btn-sm '+(v?'btn-primary':'btn-ghost');document.getElementById('jbtn-hide').className='btn btn-sm '+(!v?'btn-primary':'btn-ghost');applyTheme();}
+function syncRange(key){const v=+document.getElementById('r-'+key).value;document.getElementById('rv-'+key).value=v+'px';const map={'hero-title':()=>{S.heroTitleSize=v;document.documentElement.style.setProperty('--hero-title-size',v+'px');},'hero-desc':()=>{S.heroDescSize=v;document.documentElement.style.setProperty('--hero-desc-size',v+'px');},'section-title':()=>{S.sectionTitleSize=v;document.documentElement.style.setProperty('--section-title-size',v+'px');},'card-name':()=>{S.cardNameSize=v;document.documentElement.style.setProperty('--card-name-size',v+'px');}};if(map[key])map[key]();}
+function populateSettingsForm(){
+  set('s-accent',S.accentColor);set('s-accent-txt',S.accentColor);set('s-bg',S.bgColor);set('s-bg-txt',S.bgColor);
+  set('s-site-name',S.siteName);set('s-hero-title',S.heroTitle);set('s-hero-desc',S.heroDesc);set('s-feat-title',S.featuredTitle);set('s-jump-txt',S.jumpBtnText||'Browse Collections');
+  setRange('hero-title',S.heroTitleSize,64);setRange('hero-desc',S.heroDescSize,17);setRange('section-title',S.sectionTitleSize,38);setRange('card-name',S.cardNameSize,20);
+  ['sans','serif','mono'].forEach(x=>{const b=document.getElementById('fbtn-'+x);if(b)b.className='btn btn-sm '+(x===(S.font||'sans')?'btn-primary':'btn-ghost');});
+  setAlign(S.heroAlign||'left');setJumpBtn(S.jumpBtnVisible!==false);
+  if(S.logoSrc){const p=document.getElementById('logo-pre');if(p){p.src=S.logoSrc;p.classList.add('show');}const c=document.getElementById('logo-clear');if(c)c.classList.add('show');}
+  if(S.heroBgImage){const p=document.getElementById('hero-bg-pre');if(p){p.src=S.heroBgImage;p.classList.add('show');}const c=document.getElementById('hero-bg-clear');if(c)c.classList.add('show');}
+}
+function set(id,v){const el=document.getElementById(id);if(el)el.value=v??'';}
+function setRange(key,val,def){const r=document.getElementById('r-'+key);if(r)r.value=val||def||0;const rv=document.getElementById('rv-'+key);if(rv)rv.value=(val||def||0)+'px';}
+function saveSettings(){S.accentColor=document.getElementById('s-accent').value;S.bgColor=document.getElementById('s-bg').value;S.siteName=document.getElementById('s-site-name').value.trim()||DEFS.siteName;S.heroTitle=document.getElementById('s-hero-title').value.trim()||DEFS.heroTitle;S.heroDesc=document.getElementById('s-hero-desc').value.trim()||DEFS.heroDesc;S.featuredTitle=document.getElementById('s-feat-title').value.trim()||DEFS.featuredTitle;S.jumpBtnText=document.getElementById('s-jump-txt').value.trim()||'Browse Collections';lss(K.settings,S);applyTheme();toast('Settings saved!');}
+
+/* ============================================================  LOGO & HERO BG  */
+function logoUrlPrev(){const url=document.getElementById('s-logo-url').value.trim();if(url){S.logoSrc=url;applyLogo();const p=document.getElementById('logo-pre'),c=document.getElementById('logo-clear');if(p){p.src=url;p.classList.add('show');}if(c)c.classList.add('show');}}
+function clearLogo(){S.logoSrc='';lss(K.settings,S);document.getElementById('logo-pre').classList.remove('show');document.getElementById('logo-clear').classList.remove('show');if(document.getElementById('s-logo-url'))document.getElementById('s-logo-url').value='';applyLogo();toast('Logo removed.');}
+function heroBgUrlPrev(){const url=document.getElementById('s-hero-bg-url').value.trim();if(url){S.heroBgImage=url;applyHeroBg();const p=document.getElementById('hero-bg-pre'),c=document.getElementById('hero-bg-clear');if(p){p.src=url;p.classList.add('show');}if(c)c.classList.add('show');}}
+function clearHeroBg(){S.heroBgImage='';lss(K.settings,S);document.getElementById('hero-bg-pre').classList.remove('show');document.getElementById('hero-bg-clear').classList.remove('show');document.getElementById('s-hero-bg-url').value='';applyHeroBg();toast('Hero background removed.');}
+
+/* ============================================================  FILE HANDLING  */
+function doDragOver(e,id){e.preventDefault();document.getElementById(id)?.classList.add('over');}
+function doDragLeave(id){document.getElementById(id)?.classList.remove('over');}
+function doDrop(e,inputId,ctx){e.preventDefault();e.currentTarget.classList.remove('over');const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/'))processFile(f,ctx);}
+function doDropMulti(e){e.preventDefault();document.getElementById('ph-drop').classList.remove('over');const files=[...e.dataTransfer.files].filter(f=>f.type.startsWith('image/'));if(files.length)handleMulti(files);}
+function fileSelected(e,ctx){const f=e.target.files[0];if(f)processFile(f,ctx);e.target.value='';}
+function filesSelected(e){const files=[...e.target.files].filter(f=>f.type.startsWith('image/'));e.target.value='';if(!files.length)return;if(files.length===1)processFile(files[0],'ph');else handleMulti(files);}
+let batchQ=[];
+function handleMulti(files){batchQ=[];let loaded=0;files.forEach(f=>{if(f.size>5*1024*1024){toast(`${f.name} exceeds 5MB, skipped.`,'err');return;}const reader=new FileReader();reader.onload=ev=>{batchQ.push({src:ev.target.result,name:f.name.replace(/\.[^.]+$/,'')});loaded++;if(loaded===files.length){document.getElementById('ph-batch-info').style.display='block';document.getElementById('ph-batch-txt').textContent=`${batchQ.length} file${batchQ.length>1?'s':''} ready`;document.getElementById('add-ph-btn').style.display='none';document.getElementById('add-batch-btn').style.display='';document.getElementById('ph-pre').classList.remove('show');}};reader.readAsDataURL(f);});}
+function processFile(file,ctx){if(file.size>5*1024*1024){toast('File exceeds 5 MB.','err');return;}const reader=new FileReader();reader.onload=ev=>{pend[ctx]=ev.target.result;applyPend(ctx,ev.target.result,file.name,file.size);};reader.readAsDataURL(file);}
+function applyPend(ctx,src,name,size){
+  if(ctx==='ph'){batchQ=[];document.getElementById('ph-batch-info').style.display='none';document.getElementById('add-ph-btn').style.display='';document.getElementById('add-batch-btn').style.display='none';showPhPrev(src,`${name} · ${Math.round(size/1024)} KB`);}
+  else if(ctx==='feat'){pend['feat']=src;showFeatPrev(src,name);}
+  else if(ctx==='logo'){S.logoSrc=src;applyLogo();const p=document.getElementById('logo-pre'),c=document.getElementById('logo-clear');if(p){p.src=src;p.classList.add('show');}if(c)c.classList.add('show');}
+  else if(ctx==='hero-bg'){S.heroBgImage=src;applyHeroBg();const p=document.getElementById('hero-bg-pre'),c=document.getElementById('hero-bg-clear');if(p){p.src=src;p.classList.add('show');}if(c)c.classList.add('show');}
+  else if(ctx==='cat-thumb'){pend['cat-thumb']=src;const p=document.getElementById('cat-thumb-pre'),c=document.getElementById('cat-thumb-clear');if(p){p.src=src;p.classList.add('show');}if(c)c.classList.add('show');}
+  else if(ctx==='cat-bg'){pend['cat-bg']=src;const p=document.getElementById('cat-bg-pre'),c=document.getElementById('cat-bg-clear');if(p){p.src=src;p.classList.add('show');}if(c)c.classList.add('show');}
+  else if(ctx==='sub'){pend['sub']=src;showSubPrev(src,name);}
+}
+function switchSrc(mode,btn,pfx){const tabs=btn.closest('.src-tabs');tabs.querySelectorAll('.src-tab').forEach((t,i)=>t.classList.toggle('active',(mode==='url'&&i===0)||(mode==='file'&&i===1)));if(pfx){const u=document.getElementById(pfx+'-url-wrap'),f=document.getElementById(pfx+'-file-wrap');if(u)u.style.display=mode==='url'?'block':'none';if(f)f.style.display=mode==='file'?'block':'none';}else{document.getElementById('src-url-wrap').style.display=mode==='url'?'block':'none';document.getElementById('src-file-wrap').style.display=mode==='file'?'block':'none';}}
+
+/* ============================================================  PREVIEWS  */
+function urlPreview(){const url=document.getElementById('ph-url').value.trim();if(!url){clearPhPrev();return;}pend['ph']=url;showPhPrev(url,'External URL');}
+function showPhPrev(src,info){document.getElementById('ph-pre-img').src=src;document.getElementById('ph-pre-sub').textContent=info;document.getElementById('ph-pre').classList.add('show');}
+function clearPhPrev(){pend['ph']=null;document.getElementById('ph-url').value='';document.getElementById('ph-pre').classList.remove('show');}
+function featUrlPrev(){const url=document.getElementById('feat-url').value.trim();if(url){pend['feat']=url;showFeatPrev(url,'External URL');}}
+function showFeatPrev(src,info){document.getElementById('feat-pre-img').src=src;document.getElementById('feat-pre-sub').textContent=info;document.getElementById('feat-pre').classList.add('show');}
+function subUrlPrev(){const url=document.getElementById('sub-url').value.trim();if(url){pend['sub']=url;showSubPrev(url,'External URL');}}
+function showSubPrev(src,info){document.getElementById('sub-pre-img').src=src;document.getElementById('sub-pre-sub').textContent=info;document.getElementById('sub-pre').classList.add('show');}
+
+/* ============================================================  CATEGORY TAGS  */
+function renderCatTags(){const box=document.getElementById('ph-cat-tags');if(!cats.length){box.innerHTML=`<span style="color:var(--text-muted);font-size:13px">No categories yet.</span>`;return;}box.innerHTML=cats.map(c=>`<label class="tag-lbl" onclick="toggleTag(this)"><input type="checkbox" value="${c.id}" /><span class="tag-pip"></span>${esc(c.name)}</label>`).join('');}
+function toggleTag(lbl){const cb=lbl.querySelector('input');cb.checked=!cb.checked;lbl.classList.toggle('on',cb.checked);}
+
+/* ============================================================  CATEGORY CRUD  */
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
+function createCat(){const inp=document.getElementById('new-cat-input');const name=inp.value.trim();if(!name){toast('Enter a name.','err');return;}if(cats.find(c=>c.name.toLowerCase()===name.toLowerCase())){toast('Already exists.','err');return;}cats.push({id:uid(),name,thumbnail:'',bgImage:'',createdAt:Date.now()});lss(K.cats,cats);inp.value='';renderCatAdminList();renderHomeGrid();updateStats();renderCatTags();toast(`"${name}" created!`);}
+function deleteCat(id){const c=cats.find(x=>x.id===id);if(!c||!confirm(`Delete "${c.name}"?`))return;cats=cats.filter(x=>x.id!==id);photos=photos.map(p=>({...p,categories:(p.categories||[]).filter(cid=>cid!==id)}));lss(K.cats,cats);lss(K.photos,photos);renderCatAdminList();renderHomeGrid();renderPhotosTable();updateStats();renderCatTags();toast(`"${c.name}" deleted.`);}
+function startRename(id){const item=document.querySelector(`.cat-a-item[data-id="${id}"]`);if(!item)return;const nameEl=item.querySelector('.cat-a-name');const cat=cats.find(c=>c.id===id);if(!cat)return;const inp=document.createElement('input');inp.type='text';inp.className='rename-inline';inp.value=cat.name;nameEl.replaceWith(inp);inp.focus();inp.select();function finish(){const v=inp.value.trim();if(v&&v!==cat.name){cat.name=v;lss(K.cats,cats);renderHomeGrid();toast('Renamed!');}renderCatAdminList();renderCatTags();}inp.addEventListener('blur',finish);inp.addEventListener('keydown',e=>{if(e.key==='Enter')inp.blur();if(e.key==='Escape'){inp.value=cat.name;inp.blur();}});}
+function renderCatAdminList(){const list=document.getElementById('cat-admin-list');const badge=document.getElementById('cat-count-badge');badge.textContent=cats.length;if(!cats.length){list.innerHTML=`<div style="text-align:center;padding:40px;color:var(--text-muted);font-size:13px">No categories yet.</div>`;return;}list.innerHTML=cats.map(c=>{const cnt=photos.filter(p=>(p.categories||[]).includes(c.id)).length;const thumb=c.thumbnail?`<img src="${esc(c.thumbnail)}" alt="" />`:`<span>&#9647;</span>`;return`<div class="cat-a-item" data-id="${c.id}"><div class="cat-a-row"><div class="cat-a-thumb">${thumb}</div><div class="cat-a-name">${esc(c.name)}</div><span class="cat-a-pill">${cnt} design${cnt!==1?'s':''}</span><div class="cat-a-actions"><button class="btn btn-ghost btn-xs" onclick="startRename('${c.id}')">&#9998;</button><button class="btn btn-ghost btn-xs" onclick="openCatImgModal('${c.id}')">&#8862; Images</button><button class="btn btn-danger btn-xs" onclick="deleteCat('${c.id}')">&#10005;</button></div></div></div>`;}).join('');}
+
+/* ============================================================  CATEGORY IMAGES MODAL  */
+function openCatImgModal(catId){const cat=cats.find(c=>c.id===catId);if(!cat)return;document.getElementById('cat-img-id').value=catId;document.getElementById('cat-img-title').textContent=`Images — ${cat.name}`;pend['cat-thumb']=undefined;pend['cat-bg']=undefined;const tp=document.getElementById('cat-thumb-pre'),tc=document.getElementById('cat-thumb-clear');if(cat.thumbnail){tp.src=cat.thumbnail;tp.classList.add('show');tc.classList.add('show');}else{tp.classList.remove('show');tp.src='';tc.classList.remove('show');}document.getElementById('cat-thumb-url').value=cat.thumbnail?.startsWith('http')?cat.thumbnail:'';const bp=document.getElementById('cat-bg-pre'),bc=document.getElementById('cat-bg-clear');if(cat.bgImage){bp.src=cat.bgImage;bp.classList.add('show');bc.classList.add('show');}else{bp.classList.remove('show');bp.src='';bc.classList.remove('show');}document.getElementById('cat-bg-url').value=cat.bgImage?.startsWith('http')?cat.bgImage:'';openModal('modal-cat-img');}
+function switchCatSrc(type,mode,btn){const tabs=btn.closest('.src-tabs');tabs.querySelectorAll('.src-tab').forEach((t,i)=>t.classList.toggle('active',(mode==='url'&&i===0)||(mode==='file'&&i===1)));if(type==='thumb'){document.getElementById('cthumb-url-wrap').style.display=mode==='url'?'block':'none';document.getElementById('cthumb-file-wrap').style.display=mode==='file'?'block':'none';}else{document.getElementById('catbg-url-wrap').style.display=mode==='url'?'block':'none';document.getElementById('catbg-file-wrap').style.display=mode==='file'?'block':'none';}}
+function catImgUrlPrev(type,inputId,preId,clearId){const url=document.getElementById(inputId).value.trim();const p=document.getElementById(preId);const c=document.getElementById(clearId);const ctx=type==='thumb'?'cat-thumb':'cat-bg';if(url){pend[ctx]=url;p.src=url;p.classList.add('show');c.classList.add('show');}else{pend[ctx]=undefined;p.classList.remove('show');c.classList.remove('show');}}
+function clearCatField(field,preId,clearId){const catId=document.getElementById('cat-img-id').value;const cat=cats.find(c=>c.id===catId);if(!cat)return;cat[field]='';lss(K.cats,cats);document.getElementById(preId).classList.remove('show');document.getElementById(clearId).classList.remove('show');if(field==='thumbnail'){document.getElementById('cat-thumb-url').value='';pend['cat-thumb']=undefined;}else{document.getElementById('cat-bg-url').value='';pend['cat-bg']=undefined;}renderCatAdminList();toast('Image removed.');}
+function saveCatImages(){const catId=document.getElementById('cat-img-id').value;const cat=cats.find(c=>c.id===catId);if(!cat)return;if(pend['cat-thumb']!==undefined)cat.thumbnail=pend['cat-thumb']||'';if(pend['cat-bg']!==undefined)cat.bgImage=pend['cat-bg']||'';lss(K.cats,cats);closeModal('modal-cat-img');renderCatAdminList();renderHomeGrid();toast('Category images saved!');}
+
+/* ============================================================  PHOTO MANAGEMENT  */
+function addPhoto(){const src=pend['ph'];if(!src){toast('Provide an image first.','err');return;}const title=document.getElementById('ph-title').value.trim()||'Untitled Design';const catIds=[...document.querySelectorAll('#ph-cat-tags input:checked')].map(c=>c.value);photos.push({id:uid(),title,src,subPhotos:[],categories:catIds,createdAt:Date.now()});lss(K.photos,photos);clearPhPrev();pend['ph']=null;document.getElementById('ph-title').value='';document.querySelectorAll('#ph-cat-tags .tag-lbl').forEach(l=>{l.classList.remove('on');l.querySelector('input').checked=false;});renderPhotosTable();updateStats();toast('Design added!');}
+function addBatch(){if(!batchQ.length){toast('No files queued.','err');return;}const prefix=document.getElementById('ph-title').value.trim();const catIds=[...document.querySelectorAll('#ph-cat-tags input:checked')].map(c=>c.value);batchQ.forEach((item,i)=>{const title=prefix?`${prefix} ${i+1}`:item.name;photos.push({id:uid(),title,src:item.src,subPhotos:[],categories:catIds,createdAt:Date.now()});});lss(K.photos,photos);const n=batchQ.length;batchQ=[];document.getElementById('ph-batch-info').style.display='none';document.getElementById('add-ph-btn').style.display='';document.getElementById('add-batch-btn').style.display='none';document.getElementById('ph-title').value='';document.querySelectorAll('#ph-cat-tags .tag-lbl').forEach(l=>{l.classList.remove('on');l.querySelector('input').checked=false;});renderPhotosTable();updateStats();toast(`${n} design${n>1?'s':''} added!`);}
+function deletePhoto(id){const p=photos.find(x=>x.id===id);if(!p||!confirm(`Remove "${p.title}"?`))return;photos=photos.filter(x=>x.id!==id);lss(K.photos,photos);renderPhotosTable();updateStats();toast('Design removed.');}
+function renderPhotosTable(){const tbody=document.getElementById('photos-tbody');const badge=document.getElementById('photo-count-badge');badge.textContent=photos.length;if(!photos.length){tbody.innerHTML=`<tr><td colspan="5" style="text-align:center;padding:40px;color:var(--text-muted)">No designs yet.</td></tr>`;return;}tbody.innerHTML=photos.slice().reverse().map(p=>{const catBadges=(p.categories||[]).map(cid=>{const c=cats.find(x=>x.id===cid);return c?`<span class="badge badge-outline">${esc(c.name)}</span>`:''}).join('');const thumb=p.src?`<img class="dt-thumb" src="${esc(p.src)}" alt="${esc(p.title)}" onerror="this.style.opacity='.05'" />`:`<div class="dt-no-thumb">&#9647;</div>`;const sc=(p.subPhotos||[]).length;return`<tr><td>${thumb}</td><td style="color:#fff;font-weight:700">${esc(p.title)}</td><td><button class="btn btn-ghost btn-xs" onclick="openSubModal('${p.id}')">&#8862; ${sc} sub</button></td><td>${catBadges||'<span style="color:var(--text-muted);font-size:11px">Unassigned</span>'}</td><td><button class="btn btn-danger btn-xs" onclick="deletePhoto('${p.id}')">&#10005;</button></td></tr>`;}).join('');}
+
+/* ============================================================  SUB-PHOTOS  */
+function openSubModal(photoId){const p=photos.find(x=>x.id===photoId);if(!p)return;document.getElementById('sub-photo-id').value=photoId;document.getElementById('sub-modal-title').textContent=`Sub-photos — ${p.title}`;pend['sub']=null;document.getElementById('sub-url').value='';document.getElementById('sub-pre').classList.remove('show');renderSubGrid(photoId);openModal('modal-sub');}
+function renderSubGrid(photoId){const p=photos.find(x=>x.id===photoId);if(!p)return;const grid=document.getElementById('sub-grid');if(!(p.subPhotos||[]).length){grid.innerHTML=`<div style="color:var(--text-muted);font-size:13px;grid-column:1/-1;padding:16px 0">No sub-photos yet.</div>`;return;}grid.innerHTML=(p.subPhotos||[]).map((sp,i)=>`<div class="sub-item"><img src="${esc(sp.src)}" alt="" /><button class="sub-del" onclick="deleteSubPhoto('${photoId}',${i})">&#10005;</button></div>`).join('');}
+function addSubPhoto(){const photoId=document.getElementById('sub-photo-id').value;const src=pend['sub']||document.getElementById('sub-url').value.trim();if(!src){toast('Provide an image first.','err');return;}const p=photos.find(x=>x.id===photoId);if(!p)return;if(!p.subPhotos)p.subPhotos=[];p.subPhotos.push({id:uid(),src});lss(K.photos,photos);pend['sub']=null;document.getElementById('sub-url').value='';document.getElementById('sub-pre').classList.remove('show');renderSubGrid(photoId);renderPhotosTable();toast('Sub-photo added!');}
+function deleteSubPhoto(photoId,idx){const p=photos.find(x=>x.id===photoId);if(!p)return;p.subPhotos.splice(idx,1);lss(K.photos,photos);renderSubGrid(photoId);renderPhotosTable();toast('Sub-photo removed.');}
+
+/* ============================================================  FEATURED / CAROUSEL  */
+let cIdx=0;let cTimer=null;
+function addFeatured(){const src=pend['feat']||document.getElementById('feat-url').value.trim();if(!src){toast('Provide an image first.','err');return;}const caption=document.getElementById('feat-caption').value.trim();featured.push({id:uid(),src,caption,createdAt:Date.now()});lss(K.featured,featured);pend['feat']=null;document.getElementById('feat-url').value='';document.getElementById('feat-caption').value='';document.getElementById('feat-pre').classList.remove('show');renderFeatList();renderCarousel();toast('Featured photo added!');}
+function deleteFeatured(id){featured=featured.filter(x=>x.id!==id);lss(K.featured,featured);renderFeatList();renderCarousel();toast('Removed from featured.');}
+function moveFeatured(id,dir){const idx=featured.findIndex(x=>x.id===id);if(idx<0)return;const to=idx+dir;if(to<0||to>=featured.length)return;[featured[idx],featured[to]]=[featured[to],featured[idx]];lss(K.featured,featured);renderFeatList();renderCarousel();}
+function renderFeatList(){const list=document.getElementById('feat-list');const badge=document.getElementById('feat-count-badge');badge.textContent=featured.length;if(!featured.length){list.innerHTML=`<div style="text-align:center;padding:40px;color:var(--text-muted);font-size:13px">No featured photos yet.</div>`;return;}list.innerHTML=featured.map((f,i)=>`<div class="feat-item">${f.src?`<img class="feat-thumb" src="${esc(f.src)}" alt="${esc(f.caption)}" />`:`<div class="feat-no-thumb">&#9647;</div>`}<div class="feat-name">${esc(f.caption||'(no caption)')}</div><div class="feat-reorder"><button onclick="moveFeatured('${f.id}',-1)" ${i===0?'disabled':''}>&#9650;</button><button onclick="moveFeatured('${f.id}',1)" ${i===featured.length-1?'disabled':''}>&#9660;</button></div><button class="btn btn-danger btn-xs" onclick="deleteFeatured('${f.id}')">&#10005;</button></div>`).join('');}
+function renderCarousel(){const sec=document.getElementById('featured-section');if(!featured.length){sec.style.display='none';return;}sec.style.display='';const track=document.getElementById('c-track');track.innerHTML=featured.map((f,i)=>`<div class="carousel-slide" onclick="openLb(${i},'carousel')"><div class="carousel-slide-img"><img src="${esc(f.src)}" alt="${esc(f.caption)}" loading="lazy" onerror="this.style.opacity='.05'" /></div>${f.caption?`<div class="carousel-caption">${esc(f.caption)}</div>`:''}</div>`).join('');const dots=document.getElementById('c-dots');dots.innerHTML=featured.map((_,i)=>`<button class="c-dot${i===0?' active':''}" onclick="cGoTo(${i})"></button>`).join('');cIdx=0;cApply();startCTimer();}
+function cApply(){const track=document.getElementById('c-track');if(track)track.style.transform=`translateX(-${cIdx*100}%)`;document.querySelectorAll('.c-dot').forEach((d,i)=>d.classList.toggle('active',i===cIdx));const prev=document.getElementById('c-prev');const next=document.getElementById('c-next');if(prev)prev.style.opacity=cIdx===0?'0.35':'1';if(next)next.style.opacity=cIdx===featured.length-1?'0.35':'1';}
+function cStep(dir){cIdx=(cIdx+dir+featured.length)%featured.length;cApply();resetCTimer();}
+function cGoTo(i){cIdx=i;cApply();resetCTimer();}
+function startCTimer(){clearInterval(cTimer);if(featured.length>1)cTimer=setInterval(()=>{cIdx=(cIdx+1)%featured.length;cApply();},5000);}
+function resetCTimer(){clearInterval(cTimer);startCTimer();}
+
+/* ============================================================  HOME  */
+function renderHomeGrid(){const grid=document.getElementById('home-grid');if(!cats.length){grid.innerHTML=`<div class="empty-state"><div class="empty-icon">&#9647;</div><h3>No Collections Yet</h3><p>Login to the dashboard to create your first category.</p></div>`;return;}grid.innerHTML=cats.map(c=>{const cnt=photos.filter(p=>(p.categories||[]).includes(c.id)).length;const ht=!!c.thumbnail;return`<div class="cat-card${ht?' has-thumb':''}" onclick="navigate('category','${c.id}')"><div class="cat-thumb"${ht?` style="background-image:url('${esc(c.thumbnail)}')"`:''} ></div>${ht?'<div class="cat-thumb-ov"></div>':''}<div class="cat-body"><div class="cat-count">${cnt} Design${cnt!==1?'s':''}</div><div class="cat-name">${esc(c.name)}</div><div class="cat-footer"><div class="cat-link">View Collection <span class="cat-arrow">&#8594;</span></div></div></div></div>`;}).join('');}
+function updateStats(){document.getElementById('stat-cats').textContent=cats.length;document.getElementById('stat-photos').textContent=photos.length;}
+function scrollToCats(){document.getElementById('cats-anchor')?.scrollIntoView({behavior:'smooth'});}
+
+/* ============================================================  CATEGORY PAGE  */
+function renderCatPage(catId){const cat=cats.find(c=>c.id===catId);if(!cat){navigate('home');return;}document.getElementById('cat-bc').textContent=cat.name;document.getElementById('cat-pg-title').textContent=cat.name;const pgBg=document.getElementById('cat-pg-hero-bg');const pgOv=document.getElementById('cat-pg-hero-ov');if(cat.bgImage){pgBg.style.backgroundImage=`url('${cat.bgImage}')`;pgOv.style.display='block';}else{pgBg.style.backgroundImage='';pgOv.style.display='none';}const catPhotos=photos.filter(p=>(p.categories||[]).includes(catId));document.getElementById('cat-pg-meta').textContent=`${catPhotos.length} design${catPhotos.length!==1?'s':''}`;const grid=document.getElementById('cat-photos-grid');if(!catPhotos.length){grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">&#9647;</div><h3>No Designs Yet</h3><p>Assign designs from the dashboard.</p></div>`;return;}grid.innerHTML=catPhotos.map(p=>{const sc=(p.subPhotos||[]).length;return`<div class="photo-card" onclick="openLb('${p.id}','photo')"><img src="${esc(p.src)}" alt="${esc(p.title)}" loading="lazy" onerror="this.style.opacity='.05'" /><div class="photo-card-label">${esc(p.title)}</div>${sc>0?`<div class="sub-badge">+${sc} view${sc>1?'s':''}</div>`:''}</div>`;}).join('');}
+
+/* ============================================================  LIGHTBOX  */
+let lbImages=[];let lbIdx=0;
+function openLb(idOrIdx,ctx){
+  if(ctx==='photo'){const p=photos.find(x=>x.id===idOrIdx);if(!p)return;lbImages=[{src:p.src,label:p.title},...(p.subPhotos||[]).map((sp,i)=>({src:sp.src,label:`${p.title} — view ${i+2}`}))];lbIdx=0;}
+  else if(ctx==='carousel'){lbImages=featured.map(f=>({src:f.src,label:f.caption||''}));lbIdx=idOrIdx;}
+  lbRender();document.getElementById('lightbox').classList.add('open');
+}
+function lbRender(){const img=lbImages[lbIdx];document.getElementById('lb-img').src=img.src;document.getElementById('lb-cap').textContent=img.label||'';const multi=lbImages.length>1;document.getElementById('lb-counter').textContent=multi?`${lbIdx+1} / ${lbImages.length}`:'';document.getElementById('lb-prev').classList.toggle('hidden',!multi);document.getElementById('lb-next').classList.toggle('hidden',!multi);const strip=document.getElementById('lb-strip');if(multi){strip.innerHTML=lbImages.map((im,i)=>`<div class="lb-strip-item${i===lbIdx?' active':''}" onclick="lbGoTo(${i})"><img src="${esc(im.src)}" alt="" /></div>`).join('');strip.classList.add('show');}else{strip.classList.remove('show');}}
+function lbStep(dir){lbIdx=(lbIdx+dir+lbImages.length)%lbImages.length;lbRender();}
+function lbGoTo(i){lbIdx=i;lbRender();}
+function lbBgClick(e){if(e.target===document.getElementById('lightbox'))closeLb();}
+function closeLb(){document.getElementById('lightbox').classList.remove('open');document.getElementById('lb-img').src='';}
+document.addEventListener('keydown',e=>{const lb=document.getElementById('lightbox');if(lb.classList.contains('open')){if(e.key==='ArrowRight')lbStep(1);else if(e.key==='ArrowLeft')lbStep(-1);else if(e.key==='Escape')closeLb();return;}if(e.key==='Escape')document.querySelectorAll('.modal-mask.open').forEach(m=>m.classList.remove('open'));});
+
+/* ============================================================  ADMIN TABS  */
+function switchTab(tab){document.querySelectorAll('.a-tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.sb-item[data-tab]').forEach(s=>s.classList.remove('active'));document.getElementById('tab-'+tab).classList.add('active');document.querySelector(`.sb-item[data-tab="${tab}"]`).classList.add('active');if(tab==='photos'){renderCatTags();renderPhotosTable();}if(tab==='settings')populateSettingsForm();if(tab==='categories')renderCatAdminList();if(tab==='featured')renderFeatList();}
+
+/* ============================================================  MODALS  */
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.getElementById('modal-pw').addEventListener('click',function(e){if(e.target===this)closeModal('modal-pw');});
+document.getElementById('modal-cat-img').addEventListener('click',function(e){if(e.target===this)closeModal('modal-cat-img');});
+document.getElementById('modal-sub').addEventListener('click',function(e){if(e.target===this)closeModal('modal-sub');});
+
+/* ============================================================  DANGER  */
+function nukeAll(){if(!confirm('Delete ALL data?'))return;if(!confirm('Final confirmation.'))return;[K.cats,K.photos,K.featured,K.settings].forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem('pf_auth');location.reload();}
+
+/* ============================================================  TOAST  */
+let toastTmr;
+function toast(msg,type){const el=document.getElementById('toast');el.textContent=(type==='err'?'⚠ ':'✓ ')+msg;el.className='toast show'+(type==='err'?' err':'');clearTimeout(toastTmr);toastTmr=setTimeout(()=>el.classList.remove('show'),3400);}
+
+/* ============================================================  ESCAPE UTIL  */
+function esc(s){if(!s)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+
+/* ============================================================  BOOT  */
+(function init(){applyTheme();resolveRoute();})();
+</script>
+</body>
+</html>
